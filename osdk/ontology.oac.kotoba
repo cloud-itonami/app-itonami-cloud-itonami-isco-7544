@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7544
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pestweedcontrolschedulinglogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7544")
+  (:iri-base "https://itonami.cloud/ns/pest-weed-control-scheduling-logistics#")
+
+  (class :pest-weed-control-scheduling-logistics/FumigationCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/crewId)
+    (:required [:pest-weed-control-scheduling-logistics/crewId :pest-weed-control-scheduling-logistics/crewName :pest-weed-control-scheduling-logistics/certificationLevel :pest-weed-control-scheduling-logistics/activeMemberCount :pest-weed-control-scheduling-logistics/isCertified :pest-weed-control-scheduling-logistics/lastInspectionDate])
+    (:invariant "Every treatment task must pass through the governor before execution; no task may be committed without a corresponding GovernanceRecord.")
+    (:meaning "governor"))
+
+  (class :pest-weed-control-scheduling-logistics/TreatmentSite
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/siteId)
+    (:required [:pest-weed-control-scheduling-logistics/siteId :pest-weed-control-scheduling-logistics/siteName :pest-weed-control-scheduling-logistics/siteType :pest-weed-control-scheduling-logistics/riskScore :pest-weed-control-scheduling-logistics/isQuarantineZone :pest-weed-control-scheduling-logistics/lastAssessmentDate :pest-weed-control-scheduling-logistics/taskId :pest-weed-control-scheduling-logistics/incidentId])
+    (:invariant "The actor state-graph must follow the sequence :intake -> :advise -> :govern -> :decide -> :commit, with :request-approval as the escalation")
+    (:meaning "actor"))
+
+  (class :pest-weed-control-scheduling-logistics/TreatmentTask
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/taskId)
+    (:required [:pest-weed-control-scheduling-logistics/taskId :pest-weed-control-scheduling-logistics/taskDescription :pest-weed-control-scheduling-logistics/scheduledStart :pest-weed-control-scheduling-logistics/scheduledEnd :pest-weed-control-scheduling-logistics/executionStatus :pest-weed-control-scheduling-logistics/chemicalVolumeLiters :pest-weed-control-scheduling-logistics/crewId :pest-weed-control-scheduling-logistics/governanceId])
+    (:invariant "The advisor must evaluate crew availability, site risk scores, and supply fulfillment status before recommending a task assignment.")
+    (:meaning "advisor"))
+
+  (class :pest-weed-control-scheduling-logistics/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/orderId)
+    (:required [:pest-weed-control-scheduling-logistics/orderId :pest-weed-control-scheduling-logistics/itemCategory :pest-weed-control-scheduling-logistics/quantity :pest-weed-control-scheduling-logistics/unitCost :pest-weed-control-scheduling-logistics/isFulfillable :pest-weed-control-scheduling-logistics/orderDate :pest-weed-control-scheduling-logistics/taskId])
+    (:invariant "All safety incidents and governance decisions are appended to an immutable ledger; no record may be modified after creation.")
+    (:meaning "audit-ledger"))
+
+  (class :pest-weed-control-scheduling-logistics/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/governanceId)
+    (:required [:pest-weed-control-scheduling-logistics/governanceId :pest-weed-control-scheduling-logistics/decisionOutcome :pest-weed-control-scheduling-logistics/governorNodeId :pest-weed-control-scheduling-logistics/complianceScore :pest-weed-control-scheduling-logistics/requiresHumanApproval :pest-weed-control-scheduling-logistics/recordedAt])
+    (:invariant "No treatment task may be scheduled unless all linked SupplyOrders have isFulfillable set to true.")
+    (:meaning "logistics-coordinator"))
+
+  (class :pest-weed-control-scheduling-logistics/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:pest-weed-control-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :pest-weed-control-scheduling-logistics/incidentId)
+    (:required [:pest-weed-control-scheduling-logistics/incidentId :pest-weed-control-scheduling-logistics/incidentType :pest-weed-control-scheduling-logistics/severityLevel :pest-weed-control-scheduling-logistics/isResolved :pest-weed-control-scheduling-logistics/reportedAt :pest-weed-control-scheduling-logistics/resolvedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded safety or environmental incident arising from pest-control operations at a treatment site."))
+
+  (relation :pest-weed-control-scheduling-logistics/crewAssignedToTask
+    (:from :pest-weed-control-scheduling-logistics/FumigationCrew)
+    (:to :pest-weed-control-scheduling-logistics/TreatmentTask)
+    (:foreign-key :pest-weed-control-scheduling-logistics/crewId))
+
+  (relation :pest-weed-control-scheduling-logistics/taskAtSite
+    (:from :pest-weed-control-scheduling-logistics/TreatmentTask)
+    (:to :pest-weed-control-scheduling-logistics/TreatmentSite)
+    (:foreign-key :pest-weed-control-scheduling-logistics/taskId))
+
+  (relation :pest-weed-control-scheduling-logistics/taskRequiresSupply
+    (:from :pest-weed-control-scheduling-logistics/TreatmentTask)
+    (:to :pest-weed-control-scheduling-logistics/SupplyOrder)
+    (:foreign-key :pest-weed-control-scheduling-logistics/taskId))
+
+  (relation :pest-weed-control-scheduling-logistics/governanceCoversTask
+    (:from :pest-weed-control-scheduling-logistics/GovernanceRecord)
+    (:to :pest-weed-control-scheduling-logistics/TreatmentTask)
+    (:foreign-key :pest-weed-control-scheduling-logistics/governanceId))
+
+  (relation :pest-weed-control-scheduling-logistics/incidentAtSite
+    (:from :pest-weed-control-scheduling-logistics/SafetyIncident)
+    (:to :pest-weed-control-scheduling-logistics/TreatmentSite)
+    (:foreign-key :pest-weed-control-scheduling-logistics/incidentId))
+
+  (action :pest-weed-control-scheduling-logistics/schedule-treatment-task
+    (:target :pest-weed-control-scheduling-logistics/TreatmentTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new treatment task and assigns it to a fumigation crew for a specified site."))
+
+  (action :pest-weed-control-scheduling-logistics/escalate-governance-review
+    (:target :pest-weed-control-scheduling-logistics/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a governance record for human-in-the-loop approval when the governor detects an escalation condition."))
+
+  (action :pest-weed-control-scheduling-logistics/fulfill-supply-order
+    (:target :pest-weed-control-scheduling-logistics/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supply order as fulfilled and decrements inventory for the associated chemicals or equipment."))
+
+  (action :pest-weed-control-scheduling-logistics/report-safety-incident
+    (:target :pest-weed-control-scheduling-logistics/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new safety or environmental incident against a treatment site with severity classification."))
+
+  (action :pest-weed-control-scheduling-logistics/certify-crew
+    (:target :pest-weed-control-scheduling-logistics/FumigationCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates a crew's certification status and records the inspection date upon regulatory review."))
+
+)
