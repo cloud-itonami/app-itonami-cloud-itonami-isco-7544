@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentTask } from './TreatmentTask.js';
+import type { Isco7544ConceptNode } from './Isco7544ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceRecord {
+export namespace Isco7544CrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionOutcome'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'governanceId'
     | 'governanceStatus'
-    | 'governorNodeId'
-    | 'recordedAt'
-    | 'requiresHumanApproval'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedTasks: TreatmentTask.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7544ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace GovernanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionOutcome'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionOutcome: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +76,39 @@ export namespace GovernanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceId'
-     */
-    readonly governanceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorNodeId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorNodeId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanApproval'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHumanApproval: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GovernanceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceRecord, GovernanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7544CrosswalkEdge, Isco7544CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceRecord.Props = keyof GovernanceRecord.Props,
-  > = $Osdk.Instance<GovernanceRecord, OPTIONS, K>;
+    K extends keyof Isco7544CrosswalkEdge.Props = keyof Isco7544CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7544CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceRecord.Props = keyof GovernanceRecord.Props,
+    K extends keyof Isco7544CrosswalkEdge.Props = keyof Isco7544CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceRecord extends $ObjectTypeDefinition {
+export interface Isco7544CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceRecord';
-  primaryKeyApiName: 'governanceId';
+  apiName: 'Isco7544CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceRecord.ObjectSet;
-    props: GovernanceRecord.Props;
-    linksType: GovernanceRecord.Links;
-    strictProps: GovernanceRecord.StrictProps;
-    requiredProps: 'governanceId';
-    apiName: 'GovernanceRecord';
-    description: 'An immutable audit entry produced by the PestCoordGovernor for each governed decision or escalation.';
-    displayName: 'Governance Record';
+    objectSet: Isco7544CrosswalkEdge.ObjectSet;
+    props: Isco7544CrosswalkEdge.Props;
+    linksType: Isco7544CrosswalkEdge.Links;
+    strictProps: Isco7544CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7544CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7544 concepts to external registries.';
+    displayName: 'ISCO-7544 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedTasks: $ObjectMetadata.Link<TreatmentTask, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7544ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governanceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionOutcome'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +211,39 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceId'
-       */
-      governanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorNodeId'
+       *   display name: 'MappingRelation'
        */
-      governorNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanApproval'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHumanApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GovernanceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceRecord';
+    rid: 'ri.Isco7544CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governanceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceRecord = {
+export const Isco7544CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernanceRecord',
+  apiName: 'Isco7544CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governanceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceRecord',
+    rid: 'ri.Isco7544CrosswalkEdge',
   },
-} satisfies GovernanceRecord & { internalDoNotUseMetadata: { rid: string } } as GovernanceRecord;
+} satisfies Isco7544CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7544CrosswalkEdge;

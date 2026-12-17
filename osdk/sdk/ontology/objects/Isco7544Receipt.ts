@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FumigationCrew } from './FumigationCrew.js';
-import type { TreatmentSite } from './TreatmentSite.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { GovernanceRecord } from './GovernanceRecord.js';
+import type { Isco7544SchemeEntry } from './Isco7544SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TreatmentTask {
+export namespace Isco7544Receipt {
   export type PropertyKeys =
-    | 'chemicalVolumeLiters'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionStatus'
-    | 'governanceId'
     | 'governanceStatus'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'taskDescription'
-    | 'taskId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedCrew: $SingleLinkAccessor<FumigationCrew>;
-    readonly governingRecord: $SingleLinkAccessor<GovernanceRecord>;
-    readonly requiredSupplies: SupplyOrder.ObjectSet;
-    readonly siteTasks: TreatmentSite.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7544SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalVolumeLiters'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chemicalVolumeLiters: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewId'
-     */
-    readonly crewId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,45 +64,45 @@ export namespace TreatmentTask {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionStatus'
-     */
-    readonly executionStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceId'
-     */
-    readonly governanceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaskDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taskDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'RootCid'
      */
-    readonly taskId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,38 +115,44 @@ export namespace TreatmentTask {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TreatmentTask, TreatmentTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7544Receipt, Isco7544Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentTask.Props = keyof TreatmentTask.Props,
-  > = $Osdk.Instance<TreatmentTask, OPTIONS, K>;
+    K extends keyof Isco7544Receipt.Props = keyof Isco7544Receipt.Props,
+  > = $Osdk.Instance<Isco7544Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentTask.Props = keyof TreatmentTask.Props,
+    K extends keyof Isco7544Receipt.Props = keyof Isco7544Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TreatmentTask extends $ObjectTypeDefinition {
+export interface Isco7544Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TreatmentTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco7544Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TreatmentTask.ObjectSet;
-    props: TreatmentTask.Props;
-    linksType: TreatmentTask.Links;
-    strictProps: TreatmentTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'TreatmentTask';
-    description: 'A scheduled fumigation or pest/weed-control task linking a crew to a site with execution status.';
-    displayName: 'Treatment Task';
+    objectSet: Isco7544Receipt.ObjectSet;
+    props: Isco7544Receipt.Props;
+    linksType: Isco7544Receipt.Links;
+    strictProps: Isco7544Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7544Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7544.';
+    displayName: 'ISCO-7544 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,39 +160,30 @@ export interface TreatmentTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrew: $ObjectMetadata.Link<FumigationCrew, false>;
-      governingRecord: $ObjectMetadata.Link<GovernanceRecord, false>;
-      requiredSupplies: $ObjectMetadata.Link<SupplyOrder, true>;
-      siteTasks: $ObjectMetadata.Link<TreatmentSite, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7544SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalVolumeLiters'
+       *   display name: 'CanonicalTargetId'
        */
-      chemicalVolumeLiters: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewId'
-       */
-      crewId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,45 +199,45 @@ export interface TreatmentTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionStatus'
-       */
-      executionStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceId'
-       */
-      governanceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'ReceiptId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      taskDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'RootCid'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,22 +250,28 @@ export interface TreatmentTask extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TreatmentTask';
+    rid: 'ri.Isco7544Receipt';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TreatmentTask = {
+export const Isco7544Receipt = {
   type: 'object',
-  apiName: 'TreatmentTask',
+  apiName: 'Isco7544Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TreatmentTask',
+    rid: 'ri.Isco7544Receipt',
   },
-} satisfies TreatmentTask & { internalDoNotUseMetadata: { rid: string } } as TreatmentTask;
+} satisfies Isco7544Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7544Receipt;
